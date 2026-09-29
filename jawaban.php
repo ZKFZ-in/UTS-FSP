@@ -1,39 +1,29 @@
 <?php
-// Class Jawaban
-// Semua hal yang berhubungan dengan tabel "jawaban" ada di sini.
+require_once("koneksi.php");
 
-class Jawaban {
-    private $mysqli;
-
-    // Membuat koneksi ke database
-    public function __construct() {
-        $this->mysqli = new mysqli("localhost", "root", "", "fullstack");
-        if ($this->mysqli->connect_errno) {
-            die("Failed to connect to MySQL: " . $this->mysqli->connect_error);
-        }
+class Jawaban extends Koneksi
+{
+    public function __construct() 
+    {
+        parent::__construct();
     }
 
-    // Mengambil semua opsi jawaban dari satu soal, URUTANNYA DIACAK
-    // Pengacakan dilakukan di PHP (shuffle), jadi tiap refresh urutannya berbeda
-    // Return: array of row (idjawaban, idsoal, isi_jawaban, benarkah)
-    public function getJawabanBySoal($idsoal) {
-        $idsoal = intval($idsoal);
-        $stmt = $this->mysqli->prepare("SELECT * FROM jawaban WHERE idsoal = ?");
+    public static function getJawaban($idsoal) {
+        $conn = new Koneksi();
+
+        $sql = "SELECT * FROM jawaban WHERE idsoal = ?";
+        $stmt = $conn->mysqli->prepare($sql);
         $stmt->bind_param('i', $idsoal);
         $stmt->execute();
         $res = $stmt->get_result();
-        $hasil = array();
+        $data = [];
         while ($row = $res->fetch_assoc()) {
-            $hasil[] = $row;
+            $data[] = ['idJawaban' => $row['idjawaban'], 'idsoal' => $row['idsoal'], 
+            'jawaban' => $row['isi_jawaban'], 'benarkah' => $row['benarkah']];
         }
-        $stmt->close();
-        shuffle($hasil);
-        return $hasil;
+        return $data;
     }
 
-    // Mengambil satu jawaban berdasarkan idjawaban
-    // Dipakai untuk menampilkan "Jawaban user" di halaman kesimpulan
-    // Return: 1 row, atau null jika tidak ditemukan
     public function getJawabanById($idjawaban) {
         $idjawaban = intval($idjawaban);
         $stmt = $this->mysqli->prepare("SELECT * FROM jawaban WHERE idjawaban = ?");
@@ -45,9 +35,6 @@ class Jawaban {
         return $row;
     }
 
-    // Mengambil jawaban yang benar dari satu soal
-    // Dipakai untuk menampilkan "Jawaban benar" di halaman kesimpulan
-    // Return: 1 row, atau null jika tidak ditemukan
     public function getJawabanBenar($idsoal) {
         $idsoal = intval($idsoal);
         $stmt = $this->mysqli->prepare("SELECT * FROM jawaban WHERE idsoal = ? AND benarkah = 1");

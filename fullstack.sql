@@ -1,114 +1,83 @@
--- =====================================================
--- Database : fullstack
--- User     : root, password kosong
--- Tabel    : soal, jawaban
--- =====================================================
+CREATE DATABASE  IF NOT EXISTS `fullstack` /*!40100 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci */;
+USE `fullstack`;
+-- MySQL dump 10.13  Distrib 8.0.44, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: fullstack
+-- ------------------------------------------------------
+-- Server version	5.5.5-10.4.32-MariaDB
 
-CREATE DATABASE IF NOT EXISTS fullstack;
-USE fullstack;
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
--- Hapus dulu supaya file ini bisa di-import berulang kali
--- (jawaban dihapus lebih dulu karena punya foreign key ke soal)
-DROP TABLE IF EXISTS jawaban;
-DROP TABLE IF EXISTS soal;
+--
+-- Table structure for table `jawaban`
+--
 
--- -----------------------------------------------------
--- Tabel soal
--- -----------------------------------------------------
-CREATE TABLE soal (
-  idsoal INT NOT NULL AUTO_INCREMENT,
-  nomor INT NOT NULL,
-  pertanyaan TEXT NOT NULL,
-  halaman_ke INT NOT NULL,
-  PRIMARY KEY (idsoal)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+DROP TABLE IF EXISTS `jawaban`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `jawaban` (
+  `idjawaban` int(11) NOT NULL,
+  `isi_jawaban` text DEFAULT NULL,
+  `benarkah` tinyint(1) DEFAULT NULL,
+  `idsoal` int(11) DEFAULT NULL,
+  PRIMARY KEY (`idjawaban`),
+  KEY `fk_jawaban_soal_idx` (`idsoal`),
+  CONSTRAINT `fk_jawaban_soal` FOREIGN KEY (`idsoal`) REFERENCES `soal` (`idsoal`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
--- -----------------------------------------------------
--- Tabel jawaban
--- -----------------------------------------------------
-CREATE TABLE jawaban (
-  idjawaban INT NOT NULL AUTO_INCREMENT,
-  idsoal INT NOT NULL,
-  isi_jawaban TEXT NOT NULL,
-  benarkah TINYINT(1) NOT NULL,
-  PRIMARY KEY (idjawaban),
-  CONSTRAINT fk_jawaban_soal FOREIGN KEY (idsoal)
-    REFERENCES soal (idsoal)
-    ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+--
+-- Dumping data for table `jawaban`
+--
 
--- -----------------------------------------------------
--- Data soal (10 nomor)
--- Halaman 1 : nomor 1, 2       (2 soal)
--- Halaman 2 : nomor 3          (1 soal)
--- Halaman 3 : nomor 4, 5       (2 soal)
--- Halaman 4 : nomor 6, 7, 8    (3 soal)
--- Halaman 5 : nomor 9, 10      (2 soal)
--- -----------------------------------------------------
-INSERT INTO soal (idsoal, nomor, pertanyaan, halaman_ke) VALUES
-(1, 1, 'Siapa nama saudara Upin?', 1),
-(2, 2, 'Siapa nama nenek Upin?', 1),
-(3, 3, 'Berikut ini adalah bukan nama teman Upin, kecuali', 2),
-(4, 4, 'Siapa nama kakak Upin dan Ipin?', 3),
-(5, 5, 'Upin dan Ipin bersekolah di?', 3),
-(6, 6, 'Di kampung apa Upin dan Ipin tinggal?', 4),
-(7, 7, 'Siapa teman Upin yang gemar berpantun?', 4),
-(8, 8, 'Siapa teman perempuan Upin yang berasal dari keluarga Tionghoa?', 4),
-(9, 9, 'Siapa teman Upin yang berasal dari Indonesia?', 5),
-(10, 10, 'Apa hubungan antara Upin dan Ipin?', 5);
+LOCK TABLES `jawaban` WRITE;
+/*!40000 ALTER TABLE `jawaban` DISABLE KEYS */;
+INSERT INTO `jawaban` VALUES (1,'Benar',1,1),(2,'Salah',0,1),(3,'Salah',0,2),(4,'Benar',1,2),(5,'3',0,3),(6,'1',0,3),(7,'9',1,3),(8,'14',0,4),(9,'15',1,4),(10,'3',0,5),(11,'4',1,5);
+/*!40000 ALTER TABLE `jawaban` ENABLE KEYS */;
+UNLOCK TABLES;
 
--- -----------------------------------------------------
--- Data jawaban (tiap soal 4 opsi, 1 yang benar)
--- benarkah : 1 = benar, 0 = salah
--- -----------------------------------------------------
-INSERT INTO jawaban (idsoal, isi_jawaban, benarkah) VALUES
--- soal 1
-(1, 'Ipin', 1),
-(1, 'Ehsan', 0),
-(1, 'Fizi', 0),
-(1, 'Mail', 0),
--- soal 2
-(2, 'Opah', 1),
-(2, 'Kak Ros', 0),
-(2, 'Cikgu Melur', 0),
-(2, 'Tok Dalang', 0),
--- soal 3
-(3, 'Unyil', 0),
-(3, 'Jarjit', 1),
-(3, 'Android', 0),
-(3, 'Kak Ros', 0),
--- soal 4
-(4, 'Kak Ros', 1),
-(4, 'Mei Mei', 0),
-(4, 'Susanti', 0),
-(4, 'Cikgu Melur', 0),
--- soal 5
-(5, 'Tadika Mesra', 1),
-(5, 'SD Harapan', 0),
-(5, 'Tadika Ceria', 0),
-(5, 'Sekolah Cemerlang', 0),
--- soal 6
-(6, 'Kampung Durian Runtuh', 1),
-(6, 'Kampung Pisang', 0),
-(6, 'Kampung Rambutan', 0),
-(6, 'Kampung Salak', 0),
--- soal 7
-(7, 'Jarjit', 1),
-(7, 'Fizi', 0),
-(7, 'Ehsan', 0),
-(7, 'Mail', 0),
--- soal 8
-(8, 'Mei Mei', 1),
-(8, 'Susanti', 0),
-(8, 'Kak Ros', 0),
-(8, 'Cikgu Melur', 0),
--- soal 9
-(9, 'Susanti', 1),
-(9, 'Mei Mei', 0),
-(9, 'Fizi', 0),
-(9, 'Ehsan', 0),
--- soal 10
-(10, 'Kembar', 1),
-(10, 'Sepupu', 0),
-(10, 'Teman sekelas', 0),
-(10, 'Tetangga', 0);
+--
+-- Table structure for table `soal`
+--
+
+DROP TABLE IF EXISTS `soal`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `soal` (
+  `idsoal` int(11) NOT NULL,
+  `nomor` int(11) DEFAULT NULL,
+  `pertanyaan` text DEFAULT NULL,
+  `halaman_ke` int(11) DEFAULT NULL,
+  PRIMARY KEY (`idsoal`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `soal`
+--
+
+LOCK TABLES `soal` WRITE;
+/*!40000 ALTER TABLE `soal` DISABLE KEYS */;
+INSERT INTO `soal` VALUES (1,1,'Apakah constantinopel jatuh di tahun 1220 M',1),(2,2,'Apakah black death itu wabah yang pernah muncul',1),(3,3,'Ada berapa banyak perang salib yang pernah terjadi',1),(4,4,'5 + 10',2),(5,5,'12 / 4',2);
+/*!40000 ALTER TABLE `soal` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-09-29 15:32:56
