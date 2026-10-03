@@ -80,8 +80,8 @@ if($semuaSoal)
 </head>
 <body>
     <h1>Kesimpulan</h1>
-    <h5>1 Soal benar bernilai 10</h5>
-    <h5>1 Soal Salah bernilai 0</h5>
+    <h5>Menampilkan semual soal, dan jawaban user beserta skor akhirnya</h5>
+    <h5>Anggap saja satu nomor bernilai 10</h5>
     <p>-----------------------------</P>
     <?php foreach($hasilJawaban as $nomer => $jwban):?>
         <p><?=$nomer?>. <?=$jwban['pertanyaan']?>
