@@ -61,30 +61,33 @@ if(isset($_POST['aksi']))
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Halaman <?=$halaman?></h1>
-    <form method="post" >
-        <?php foreach($daftarSoal as $soalTampil): 
-            $nomor = $soalTampil['nomor'];?> 
-            <p><?=$nomor?>. <?=$soalTampil['pertanyaan']?></p>
-            <?php foreach($soalTampil['jawaban'] as $jawabanTampil): 
-                if(isset($_SESSION['jawaban'][$nomor]) && $_SESSION['jawaban'][$nomor] == $jawabanTampil['idJawaban']) 
-                {
-                    $checked = "checked";
-                } 
-                else 
-                {
-                    $checked = "";
-                }
-            ?>
-                <input type="radio" name="jawaban[<?=$nomor?>]" value="<?=$jawabanTampil['idJawaban']?>" <?=$checked?>>
-                <label><?=$jawabanTampil['jawaban']?></label><br>
-            <?php endforeach; ?>
-        <?php endforeach?>
+    <div class="container">
+        <h1>Halaman <?=$halaman?></h1>
+        <form method="post" >
+            <?php foreach($daftarSoal as $soalTampil): 
+                $nomor = $soalTampil['nomor'];?> 
+                <p><?=$nomor?>. <?=$soalTampil['pertanyaan']?></p>
+                <?php foreach($soalTampil['jawaban'] as $jawabanTampil): 
+                    if(isset($_SESSION['jawaban'][$nomor]) && $_SESSION['jawaban'][$nomor] == $jawabanTampil['idJawaban']) 
+                    {
+                        $checked = "checked";
+                    } 
+                    else 
+                    {
+                        $checked = "";
+                    }
+                ?>
+                    <input type="radio" name="jawaban[<?=$nomor?>]" value="<?=$jawabanTampil['idJawaban']?>" <?=$checked?>>
+                    <label><?=$jawabanTampil['jawaban']?></label><br>
+                <?php endforeach; ?>
+            <?php endforeach?>
 
-        <button type="submit" name=  "aksi" value="previous">Previous</button>
-        <button type="submit" name = "aksi" value="next">Next</button>
-    </form>
+            <button type="submit" name=  "aksi" value="previous">Previous</button>
+            <button type="submit" name = "aksi" value="next">Next</button>
+        </form>
+    </div>
 </body>
 </html>

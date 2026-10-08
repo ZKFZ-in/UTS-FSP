@@ -77,27 +77,30 @@ if($semuaSoal)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kesimpulan</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Kesimpulan</h1>
-    <h5>Menampilkan semual soal, dan jawaban user beserta skor akhirnya</h5>
-    <h5>Anggap saja satu nomor bernilai 10</h5>
-    <p>-----------------------------</P>
-    <?php foreach($hasilJawaban as $nomer => $jwban):?>
-        <p><?=$nomer?>. <?=$jwban['pertanyaan']?>
-        <br> Jawaban User: <?=$jwban['isiJawabanUser']?> 
-        <?php if($jwban['apakahJawabanBenar'] == True): ?>
-            (benar)
-            <br> Jawaban Benar:
-        <?php else: ?>
-            (salah) 
-            <br> Jawaban Benar: <?= $jwban['isiJawabanBenar']?>
-        <?php endif ?>
-        </p>
-    <?php endforeach ?>
-    <p>Total Skor: <?=$nilaiSkor?></p>
-    <form method = "post">
-        <button type=submit name = cobaUlang value = tryAgain> Coba Ulang</button>
-    </form>
+    <div class="container">
+        <h1>Kesimpulan</h1>
+        <h5>Menampilkan semual soal, dan jawaban user beserta skor akhirnya</h5>
+        <h5>Anggap saja satu nomor bernilai 10</h5>
+        <p>-----------------------------</P>
+        <?php foreach($hasilJawaban as $nomer => $jwban):?>
+            <p><?=$nomer?>. <?=$jwban['pertanyaan']?>
+            <br> Jawaban User: <?=$jwban['isiJawabanUser']?> 
+            <?php if($jwban['apakahJawabanBenar'] == True): ?>
+                (benar)
+                <br> Jawaban Benar:
+            <?php else: ?>
+                (salah) 
+                <br> Jawaban Benar: <?= $jwban['isiJawabanBenar']?>
+            <?php endif ?>
+            </p>
+        <?php endforeach ?>
+        <p>Total Skor: <?=$nilaiSkor?></p>
+        <form method = "post">
+            <button type=submit name = cobaUlang value = tryAgain> Coba Ulang</button>
+        </form>
+    </div>
 </body>
 </html>
