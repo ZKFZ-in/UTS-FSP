@@ -11,7 +11,7 @@ class Jawaban extends Koneksi
     public static function getJawaban($idsoal) {
         $conn = new Koneksi();
 
-        $sql = "SELECT * FROM jawaban WHERE idsoal = ?";
+        $sql = "SELECT * FROM jawaban WHERE idsoal = ? order by rand()";
         $stmt = $conn->mysqli->prepare($sql);
         $stmt->bind_param('i', $idsoal);
         $stmt->execute();
@@ -25,8 +25,8 @@ class Jawaban extends Koneksi
     }
 
     public function getJawabanById($idjawaban) {
-        $idjawaban = intval($idjawaban);
-        $stmt = $this->mysqli->prepare("SELECT * FROM jawaban WHERE idjawaban = ?");
+        $sql ="SELECT * FROM jawaban WHERE idjawaban = ?";
+        $stmt = $this->mysqli->prepare($sql);
         $stmt->bind_param('i', $idjawaban);
         $stmt->execute();
         $res = $stmt->get_result();
@@ -36,8 +36,8 @@ class Jawaban extends Koneksi
     }
 
     public function getJawabanBenar($idsoal) {
-        $idsoal = intval($idsoal);
-        $stmt = $this->mysqli->prepare("SELECT * FROM jawaban WHERE idsoal = ? AND benarkah = 1");
+        $sql = "SELECT * FROM jawaban WHERE idsoal = ? AND benarkah = 1";
+        $stmt = $this->mysqli->prepare($sql);
         $stmt->bind_param('i', $idsoal);
         $stmt->execute();
         $res = $stmt->get_result();
@@ -46,13 +46,9 @@ class Jawaban extends Koneksi
         return $row;
     }
 
-    // Mengecek apakah jawaban yang dipilih user benar
-    // Return: true jika benar, false jika salah
-    // (idjawaban harus benar-benar milik idsoal tersebut)
     public function cekJawaban($idsoal, $idjawaban) {
-        $idsoal = intval($idsoal);
-        $idjawaban = intval($idjawaban);
-        $stmt = $this->mysqli->prepare("SELECT * FROM jawaban WHERE idjawaban = ? AND idsoal = ?");
+        $sql = "SELECT * FROM jawaban WHERE idjawaban = ? AND idsoal = ?";
+        $stmt = $this->mysqli->prepare($sql);
         $stmt->bind_param('ii', $idjawaban, $idsoal);
         $stmt->execute();
         $res = $stmt->get_result();
@@ -62,11 +58,6 @@ class Jawaban extends Koneksi
             return true;
         }
         return false;
-    }
-
-    // Menutup koneksi
-    public function tutup() {
-        $this->mysqli->close();
     }
 }
 ?>

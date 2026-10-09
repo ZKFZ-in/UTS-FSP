@@ -90,7 +90,6 @@ if($semuaSoal)
             <br> Jawaban User: <?=$jwban['isiJawabanUser']?> 
             <?php if($jwban['apakahJawabanBenar'] == True): ?>
                 (benar)
-                <br> Jawaban Benar:
             <?php else: ?>
                 (salah) 
                 <br> Jawaban Benar: <?= $jwban['isiJawabanBenar']?>

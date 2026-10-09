@@ -70,22 +70,27 @@ if(isset($_POST['aksi']))
             <?php foreach($daftarSoal as $soalTampil): 
                 $nomor = $soalTampil['nomor'];?> 
                 <p><?=$nomor?>. <?=$soalTampil['pertanyaan']?></p>
-                <?php foreach($soalTampil['jawaban'] as $jawabanTampil): 
-                    if(isset($_SESSION['jawaban'][$nomor]) && $_SESSION['jawaban'][$nomor] == $jawabanTampil['idJawaban']) 
-                    {
-                        $checked = "checked";
-                    } 
-                    else 
-                    {
-                        $checked = "";
-                    }
-                ?>
-                    <input type="radio" name="jawaban[<?=$nomor?>]" value="<?=$jawabanTampil['idJawaban']?>" <?=$checked?>>
-                    <label><?=$jawabanTampil['jawaban']?></label><br>
-                <?php endforeach; ?>
+                <div class="pilihan_ganda">
+                    <?php foreach($soalTampil['jawaban'] as $jawabanTampil): 
+                        if(isset($_SESSION['jawaban'][$nomor]) && $_SESSION['jawaban'][$nomor] == $jawabanTampil['idJawaban']) 
+                        {
+                            $checked = "checked";
+                        } 
+                        else 
+                        {
+                            $checked = "";
+                        }
+                    ?>
+                        <div class="pilihan">
+                            <input type="radio" name="jawaban[<?=$nomor?>]" value="<?=$jawabanTampil['idJawaban']?>" <?=$checked?>>
+                            <label><?=$jawabanTampil['jawaban']?></label>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
             <?php endforeach?>
-
-            <button type="submit" name=  "aksi" value="previous">Previous</button>
+            <?php  if($halaman > 1): ?>
+                <button type="submit" name=  "aksi" value="previous">Previous</button>
+            <?php endif;?>
             <button type="submit" name = "aksi" value="next">Next</button>
         </form>
     </div>

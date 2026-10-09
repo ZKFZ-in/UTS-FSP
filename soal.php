@@ -1,5 +1,6 @@
 <?php
 require_once("koneksi.php");
+require_once("jawaban.php");
 
 class Soal extends Koneksi
 {
@@ -17,6 +18,7 @@ class Soal extends Koneksi
         $stmt-> bind_param('i', $halaman);
         $stmt->execute();
         $res = $stmt->get_result();
+        $data=[];
         while($row = $res->fetch_assoc()) {
             $jawaban = Jawaban::getJawaban($row['idsoal']);
             $data[] = ['nomor' => $row['nomor'], 'pertanyaan' => $row['pertanyaan'], 
@@ -26,8 +28,9 @@ class Soal extends Koneksi
     }
 
     public function getSemuaSoal() 
-    {
-        $stmt = $this->mysqli->prepare("SELECT * FROM soal ORDER BY nomor");
+    {   
+        $sql = "SELECT * FROM soal ORDER BY nomor";
+        $stmt = $this->mysqli->prepare($sql);
         $stmt->execute();
         $res = $stmt->get_result();
         $data = [];
