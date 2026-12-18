@@ -15,3 +15,25 @@ body {
     border-radius: 12px;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
+
+.kolom {
+    float: left;
+    box-sizing: border-box;
+    width: 100%;              
+    padding: 6px;
+}
+.card {
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+}
+.clear { clear: both; }
+.nav { margin-top: 16px; }
+
+@media (min-width: 640px) {   
+    .kolom { width: 50%; }
+}
+@media (min-width: 1280px) { 
+    .kolom { width: 33.33%; }
+}

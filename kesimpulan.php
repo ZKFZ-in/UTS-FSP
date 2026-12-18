@@ -15,6 +15,7 @@ if (isset($_POST['jawaban']))
 if(isset($_POST['cobaUlang']))
 {
     unset($_SESSION['jawaban']);
+    $_SESSION['halaman'] = 1;
     header("Location: index.php?halaman=1");
 }
 
